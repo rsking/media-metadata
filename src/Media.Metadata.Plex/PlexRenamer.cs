@@ -24,11 +24,6 @@ public class PlexRenamer : IRenamer
             _ => default,
         };
 
-        static string AddPart(string name, string part)
-        {
-            return $"{name} - {part}";
-        }
-
         static string GetMovieName(string current, Movie movie)
         {
             return movie switch
@@ -41,20 +36,28 @@ public class PlexRenamer : IRenamer
             static string GetMovieNameCore(string current, Movie movie, string movieName, DateTime release)
             {
                 // copy this as a movie
-                var name = FormattableString.Invariant($"{movieName.Sanitise()} ({release.Year})");
+                var stringBuilder = new System.Text.StringBuilder(256);
+                _ = stringBuilder.Append(movieName.Sanitise())
+                    .Append(" (")
+                    .Append(release.Year)
+                    .Append(')');
                 if (movie is { Edition: { } edition })
                 {
-                    name += $" {{edition-{edition}}}";
+                    _ = stringBuilder.Append(" {edition-")
+                        .Append(edition)
+                        .Append('}');
                 }
 
-                var path = Path.Combine("Movies", name).ReplaceAll(GetInvalidPathChars());
+                var path = Path.Combine("Movies", stringBuilder.ToString()).ReplaceAll(GetInvalidPathChars());
 
                 if (movie is { Work: { } work } && work.Trim() is { Length: not 0 } trimmedWork)
                 {
-                    name = AddPart(name, trimmedWork);
+                    _ = stringBuilder
+                        .Append(" - ")
+                        .Append(trimmedWork);
                 }
 
-                return Path.Combine(path, (name + Path.GetExtension(current)).ReplaceAll(GetInvalidFileNameChars()));
+                return Path.Combine(path, (stringBuilder + Path.GetExtension(current)).ReplaceAll(GetInvalidFileNameChars()));
             }
         }
 
@@ -70,20 +73,28 @@ public class PlexRenamer : IRenamer
 
             static string GetEpisodeNameCore(string current, Episode episode, string showName, int seasonNumber, int episodeNumber)
             {
-                var name = FormattableString.Invariant($"{showName} - s{seasonNumber:00}e{episodeNumber:00}");
-                name = episode switch
+                var stringBuilder = new System.Text.StringBuilder(256);
+                stringBuilder
+                    .Append(showName)
+                    .Append(" - s")
+                    .AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "{0:D2}", seasonNumber)
+                    .Append('e')
+                    .AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "{0:D2}", episodeNumber);
+                _ = episode switch
                 {
-                    { Part: { } part } => AddPart(name, FormattableString.Invariant($"{nameof(part)}{part}")),
-                    { Name: { } episodeName } => AddPart(name, episodeName),
-                    _ => name,
+                    { Part: { } part } => stringBuilder.Append(" - ").Append(nameof(part)).Append(part),
+                    { Name: { } episodeName } => stringBuilder.Append(" - ").Append(episodeName),
+                    _ => stringBuilder,
                 };
 
                 if (episode.Work is { } work)
                 {
-                    name = AddPart(name, work);
+                    stringBuilder
+                        .Append(" - ")
+                        .Append(work);
                 }
 
-                return Path.Combine(Path.Combine("TV Shows", showName, FormattableString.Invariant($"Season {seasonNumber:00}")).ReplaceAll(GetInvalidPathChars()), (name + Path.GetExtension(current)).ReplaceAll(GetInvalidFileNameChars()));
+                return Path.Combine(Path.Combine("TV Shows", showName, FormattableString.Invariant($"Season {seasonNumber:00}")).ReplaceAll(GetInvalidPathChars()), (stringBuilder + Path.GetExtension(current)).ReplaceAll(GetInvalidFileNameChars()));
             }
         }
     }

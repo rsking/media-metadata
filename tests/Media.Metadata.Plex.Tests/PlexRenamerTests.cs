@@ -101,11 +101,11 @@ public class PlexRenamerTests
 
     private sealed record TestMovie(string Name) : Movie(Name, null, null, null, null, null, null, null, null)
     {
-        public override string ToString() => this.Name;
+        public override string ToString() => this.Name ?? "null";
     }
 
     private sealed record TestEpisode(string Name) : Episode(Name, null, null, null, null, null, null, null, null)
     {
-        public override string ToString() => this.Name;
+        public override string ToString() => $"{this.Show ?? "null"} - {this.Name ?? "null"}";
     }
 }
