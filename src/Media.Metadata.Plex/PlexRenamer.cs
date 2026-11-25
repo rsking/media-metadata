@@ -75,7 +75,7 @@ public class PlexRenamer : IRenamer
                 {
                     { Part: { } part } => AddPart(name, FormattableString.Invariant($"{nameof(part)}{part}")),
                     { Name: { } episodeName } => AddPart(name, episodeName),
-                    _ => throw new InvalidOperationException("Cannot rename episode with no name or part"),
+                    _ => name,
                 };
 
                 if (episode.Work is { } work)
