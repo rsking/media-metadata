@@ -8,7 +8,7 @@ using System;
 namespace ApiSdk.Models
 {
     /// <summary>
-    /// A parent company record
+    /// A parent company record. Always returned; when the company has no parent, every field is null.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     internal partial class ParentCompany : IAdditionalDataHolder, IParsable

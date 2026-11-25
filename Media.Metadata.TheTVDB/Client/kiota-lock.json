@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "551090109D65C75423227CCFC79C438B46CF6C3F437F5FF56CE0A76D7489E70B98D8C255ED522C3A5C09C90FCD03FAEE75B47C553131BA7CA868CC12912376A6",
+  "descriptionHash": "3CE08B9184B96EF0A09921B8A545A447423639C40DF36CE2F1ED5475A4AE16D7BC027DA2E3E00245ACF8FEA3EF32890956286FB62DF58EA707A16AF8012BCA56",
   "descriptionLocation": "https://thetvdb.github.io/v4-api/swagger.yml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.38.0",
+  "kiotaVersion": "1.39.0",
   "clientClassName": "ApiClient",
   "typeAccessModifier": "Internal",
   "clientNamespaceName": "ApiSdk",

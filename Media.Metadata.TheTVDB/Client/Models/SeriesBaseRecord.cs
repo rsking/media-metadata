@@ -119,6 +119,14 @@ namespace ApiSdk.Models
 #else
         public string OriginalLanguage { get; set; }
 #endif
+        /// <summary>The overview property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Overview { get; set; }
+#nullable restore
+#else
+        public string Overview { get; set; }
+#endif
         /// <summary>The overviewTranslations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -194,6 +202,7 @@ namespace ApiSdk.Models
                 { "nextAired", n => { NextAired = n.GetStringValue(); } },
                 { "originalCountry", n => { OriginalCountry = n.GetStringValue(); } },
                 { "originalLanguage", n => { OriginalLanguage = n.GetStringValue(); } },
+                { "overview", n => { Overview = n.GetStringValue(); } },
                 { "overviewTranslations", n => { OverviewTranslations = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "score", n => { Score = n.GetDoubleValue(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
@@ -224,6 +233,7 @@ namespace ApiSdk.Models
             writer.WriteStringValue("nextAired", NextAired);
             writer.WriteStringValue("originalCountry", OriginalCountry);
             writer.WriteStringValue("originalLanguage", OriginalLanguage);
+            writer.WriteStringValue("overview", Overview);
             writer.WriteCollectionOfPrimitiveValues<string>("overviewTranslations", OverviewTranslations);
             writer.WriteDoubleValue("score", Score);
             writer.WriteStringValue("slug", Slug);

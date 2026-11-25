@@ -31,7 +31,7 @@ namespace ApiSdk.Models
 #else
         public List<string> Companies { get; set; }
 #endif
-        /// <summary>The companyType property</summary>
+        /// <summary>The company_type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CompanyType { get; set; }
@@ -54,6 +54,14 @@ namespace ApiSdk.Models
 #nullable restore
 #else
         public string Director { get; set; }
+#endif
+        /// <summary>The extended_title property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExtendedTitle { get; set; }
+#nullable restore
+#else
+        public string ExtendedTitle { get; set; }
 #endif
         /// <summary>The first_air_time property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,14 +105,6 @@ namespace ApiSdk.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The name_translated property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NameTranslated { get; set; }
-#nullable restore
-#else
-        public string NameTranslated { get; set; }
-#endif
         /// <summary>The network property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,7 +121,7 @@ namespace ApiSdk.Models
 #else
         public string ObjectID { get; set; }
 #endif
-        /// <summary>The officialList property</summary>
+        /// <summary>The official_list property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OfficialList { get; set; }
@@ -145,22 +145,6 @@ namespace ApiSdk.Models
 #else
         public global::ApiSdk.Models.TranslationSimple Overviews { get; set; }
 #endif
-        /// <summary>The overview_translated property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? OverviewTranslated { get; set; }
-#nullable restore
-#else
-        public List<string> OverviewTranslated { get; set; }
-#endif
-        /// <summary>The poster property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Poster { get; set; }
-#nullable restore
-#else
-        public string Poster { get; set; }
-#endif
         /// <summary>The posters property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -176,6 +160,14 @@ namespace ApiSdk.Models
 #nullable restore
 #else
         public string PrimaryLanguage { get; set; }
+#endif
+        /// <summary>The primary_type property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PrimaryType { get; set; }
+#nullable restore
+#else
+        public string PrimaryType { get; set; }
 #endif
         /// <summary>The remote_ids property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -233,7 +225,7 @@ namespace ApiSdk.Models
 #else
         public global::ApiSdk.Models.TranslationSimple Translations { get; set; }
 #endif
-        /// <summary>The translationsWithLang property</summary>
+        /// <summary>The translations_with_lang property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? TranslationsWithLang { get; set; }
@@ -292,25 +284,24 @@ namespace ApiSdk.Models
             {
                 { "aliases", n => { Aliases = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "companies", n => { Companies = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "companyType", n => { CompanyType = n.GetStringValue(); } },
+                { "company_type", n => { CompanyType = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "director", n => { Director = n.GetStringValue(); } },
+                { "extended_title", n => { ExtendedTitle = n.GetStringValue(); } },
                 { "first_air_time", n => { FirstAirTime = n.GetStringValue(); } },
                 { "genres", n => { Genres = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "image_url", n => { ImageUrl = n.GetStringValue(); } },
                 { "is_official", n => { IsOfficial = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "name_translated", n => { NameTranslated = n.GetStringValue(); } },
                 { "network", n => { Network = n.GetStringValue(); } },
                 { "objectID", n => { ObjectID = n.GetStringValue(); } },
-                { "officialList", n => { OfficialList = n.GetStringValue(); } },
+                { "official_list", n => { OfficialList = n.GetStringValue(); } },
                 { "overview", n => { Overview = n.GetStringValue(); } },
-                { "overview_translated", n => { OverviewTranslated = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "overviews", n => { Overviews = n.GetObjectValue<global::ApiSdk.Models.TranslationSimple>(global::ApiSdk.Models.TranslationSimple.CreateFromDiscriminatorValue); } },
-                { "poster", n => { Poster = n.GetStringValue(); } },
                 { "posters", n => { Posters = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "primary_language", n => { PrimaryLanguage = n.GetStringValue(); } },
+                { "primary_type", n => { PrimaryType = n.GetStringValue(); } },
                 { "remote_ids", n => { RemoteIds = n.GetCollectionOfObjectValues<global::ApiSdk.Models.RemoteID>(global::ApiSdk.Models.RemoteID.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
@@ -318,7 +309,7 @@ namespace ApiSdk.Models
                 { "thumbnail", n => { Thumbnail = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "translations", n => { Translations = n.GetObjectValue<global::ApiSdk.Models.TranslationSimple>(global::ApiSdk.Models.TranslationSimple.CreateFromDiscriminatorValue); } },
-                { "translationsWithLang", n => { TranslationsWithLang = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "translations_with_lang", n => { TranslationsWithLang = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "tvdb_id", n => { TvdbId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "year", n => { Year = n.GetStringValue(); } },
@@ -333,25 +324,24 @@ namespace ApiSdk.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("aliases", Aliases);
             writer.WriteCollectionOfPrimitiveValues<string>("companies", Companies);
-            writer.WriteStringValue("companyType", CompanyType);
+            writer.WriteStringValue("company_type", CompanyType);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("director", Director);
+            writer.WriteStringValue("extended_title", ExtendedTitle);
             writer.WriteStringValue("first_air_time", FirstAirTime);
             writer.WriteCollectionOfPrimitiveValues<string>("genres", Genres);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("image_url", ImageUrl);
             writer.WriteBoolValue("is_official", IsOfficial);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("name_translated", NameTranslated);
             writer.WriteStringValue("network", Network);
             writer.WriteStringValue("objectID", ObjectID);
-            writer.WriteStringValue("officialList", OfficialList);
+            writer.WriteStringValue("official_list", OfficialList);
             writer.WriteStringValue("overview", Overview);
             writer.WriteObjectValue<global::ApiSdk.Models.TranslationSimple>("overviews", Overviews);
-            writer.WriteCollectionOfPrimitiveValues<string>("overview_translated", OverviewTranslated);
-            writer.WriteStringValue("poster", Poster);
             writer.WriteCollectionOfPrimitiveValues<string>("posters", Posters);
             writer.WriteStringValue("primary_language", PrimaryLanguage);
+            writer.WriteStringValue("primary_type", PrimaryType);
             writer.WriteCollectionOfObjectValues<global::ApiSdk.Models.RemoteID>("remote_ids", RemoteIds);
             writer.WriteStringValue("slug", Slug);
             writer.WriteStringValue("status", Status);
@@ -359,7 +349,7 @@ namespace ApiSdk.Models
             writer.WriteStringValue("thumbnail", Thumbnail);
             writer.WriteStringValue("title", Title);
             writer.WriteObjectValue<global::ApiSdk.Models.TranslationSimple>("translations", Translations);
-            writer.WriteCollectionOfPrimitiveValues<string>("translationsWithLang", TranslationsWithLang);
+            writer.WriteCollectionOfPrimitiveValues<string>("translations_with_lang", TranslationsWithLang);
             writer.WriteStringValue("tvdb_id", TvdbId);
             writer.WriteStringValue("type", Type);
             writer.WriteStringValue("year", Year);

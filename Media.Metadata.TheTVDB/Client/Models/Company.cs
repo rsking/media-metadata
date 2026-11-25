@@ -31,6 +31,14 @@ namespace ApiSdk.Models
 #else
         public List<global::ApiSdk.Models.Alias> Aliases { get; set; }
 #endif
+        /// <summary>A company type record. A company with no type returns companyTypeId 0 and an empty companyTypeName.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::ApiSdk.Models.CompanyType? CompanyType { get; set; }
+#nullable restore
+#else
+        public global::ApiSdk.Models.CompanyType CompanyType { get; set; }
+#endif
         /// <summary>The country property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,7 +81,7 @@ namespace ApiSdk.Models
 #else
         public List<string> OverviewTranslations { get; set; }
 #endif
-        /// <summary>A parent company record</summary>
+        /// <summary>A parent company record. Always returned; when the company has no parent, every field is null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::ApiSdk.Models.ParentCompany? ParentCompany { get; set; }
@@ -126,6 +134,7 @@ namespace ApiSdk.Models
             {
                 { "activeDate", n => { ActiveDate = n.GetStringValue(); } },
                 { "aliases", n => { Aliases = n.GetCollectionOfObjectValues<global::ApiSdk.Models.Alias>(global::ApiSdk.Models.Alias.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "companyType", n => { CompanyType = n.GetObjectValue<global::ApiSdk.Models.CompanyType>(global::ApiSdk.Models.CompanyType.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "inactiveDate", n => { InactiveDate = n.GetStringValue(); } },
@@ -147,6 +156,7 @@ namespace ApiSdk.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("activeDate", ActiveDate);
             writer.WriteCollectionOfObjectValues<global::ApiSdk.Models.Alias>("aliases", Aliases);
+            writer.WriteObjectValue<global::ApiSdk.Models.CompanyType>("companyType", CompanyType);
             writer.WriteStringValue("country", Country);
             writer.WriteLongValue("id", Id);
             writer.WriteStringValue("inactiveDate", InactiveDate);

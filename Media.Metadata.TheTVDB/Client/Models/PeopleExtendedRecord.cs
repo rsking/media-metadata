@@ -115,14 +115,6 @@ namespace ApiSdk.Models
 #else
         public List<string> OverviewTranslations { get; set; }
 #endif
-        /// <summary>The races property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::ApiSdk.Models.Race>? Races { get; set; }
-#nullable restore
-#else
-        public List<global::ApiSdk.Models.Race> Races { get; set; }
-#endif
         /// <summary>The remoteIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,7 +133,7 @@ namespace ApiSdk.Models
 #else
         public string Slug { get; set; }
 #endif
-        /// <summary>The tagOptions property</summary>
+        /// <summary>Includes race, which is no longer returned as a separate field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::ApiSdk.Models.TagOption>? TagOptions { get; set; }
@@ -196,7 +188,6 @@ namespace ApiSdk.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslations", n => { NameTranslations = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "overviewTranslations", n => { OverviewTranslations = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "races", n => { Races = n.GetCollectionOfObjectValues<global::ApiSdk.Models.Race>(global::ApiSdk.Models.Race.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "remoteIds", n => { RemoteIds = n.GetCollectionOfObjectValues<global::ApiSdk.Models.RemoteID>(global::ApiSdk.Models.RemoteID.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "score", n => { Score = n.GetLongValue(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
@@ -225,7 +216,6 @@ namespace ApiSdk.Models
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfPrimitiveValues<string>("nameTranslations", NameTranslations);
             writer.WriteCollectionOfPrimitiveValues<string>("overviewTranslations", OverviewTranslations);
-            writer.WriteCollectionOfObjectValues<global::ApiSdk.Models.Race>("races", Races);
             writer.WriteCollectionOfObjectValues<global::ApiSdk.Models.RemoteID>("remoteIds", RemoteIds);
             writer.WriteLongValue("score", Score);
             writer.WriteStringValue("slug", Slug);

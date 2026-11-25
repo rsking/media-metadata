@@ -8,7 +8,7 @@ using System;
 namespace ApiSdk.Models
 {
     /// <summary>
-    /// A company type record
+    /// A company type record. A company with no type returns companyTypeId 0 and an empty companyTypeName.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     internal partial class CompanyType : IAdditionalDataHolder, IParsable

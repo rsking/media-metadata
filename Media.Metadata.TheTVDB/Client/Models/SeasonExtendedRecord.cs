@@ -41,7 +41,7 @@ namespace ApiSdk.Models
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The image property</summary>
+        /// <summary>Omitted when empty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Image { get; set; }
@@ -49,7 +49,7 @@ namespace ApiSdk.Models
 #else
         public string Image { get; set; }
 #endif
-        /// <summary>The imageType property</summary>
+        /// <summary>Omitted when 0.</summary>
         public int? ImageType { get; set; }
         /// <summary>The lastUpdated property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -59,7 +59,7 @@ namespace ApiSdk.Models
 #else
         public string LastUpdated { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Omitted when empty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -119,7 +119,7 @@ namespace ApiSdk.Models
 #else
         public global::ApiSdk.Models.SeasonType Type { get; set; }
 #endif
-        /// <summary>The year property</summary>
+        /// <summary>Omitted when empty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Year { get; set; }
