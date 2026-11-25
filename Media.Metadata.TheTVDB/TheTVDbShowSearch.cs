@@ -28,6 +28,13 @@ public sealed class TheTVDbShowSearch(Microsoft.Extensions.Options.IOptions<TheT
         {
             if (series is { TvdbId: { } id, Name: { } seriesName, ImageUrl: var imageUrl })
             {
+                if (series.Translations is { AdditionalData: { } translations }
+                    && translations.TryGetValue("eng", out var translatedObject)
+                    && translatedObject is string translatedSeriesName)
+                {
+                    seriesName = translatedSeriesName;
+                }
+
                 yield return new RemoteSeries(seriesName, GetSeasons(this.client, id, seriesName, country, cancellationToken).ToEnumerable())
                 {
                     ImageUri = GetUri(imageUrl),
@@ -95,8 +102,29 @@ public sealed class TheTVDbShowSearch(Microsoft.Extensions.Options.IOptions<TheT
                         .Select(episode => episode!);
 
                     await foreach (var episode in extendedEpisodes
-                        .Select(episode =>
+                        .SelectAwait(async episode =>
                         {
+                            var (episodeName, episodeOverview) = (episode.Name, episode.Overview);
+
+                            // get the translations
+                            if (episode.NameTranslations?.Contains("eng", StringComparer.OrdinalIgnoreCase) is true
+                                || episode.OverviewTranslations?.Contains("eng", StringComparer.OrdinalIgnoreCase) is true)
+                            {
+                                var translation = await client.Episodes[(double)episode.Id!].Translations["eng"].GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
+                                if (translation?.Data is { } data)
+                                {
+                                    if (data.Name is { } translatedName)
+                                    {
+                                        episodeName = translatedName;
+                                    }
+
+                                    if (data.Overview is { } translatedOverview)
+                                    {
+                                        episodeOverview = translatedOverview;
+                                    }
+                                }
+                            }
+
                             var fullCharacters = episode.Characters is null
                                 ? characters.ToList()
                                 : [.. episode.Characters, .. characters];
@@ -105,7 +133,7 @@ public sealed class TheTVDbShowSearch(Microsoft.Extensions.Options.IOptions<TheT
                                 ? companies.ToList()
                                 : [.. episode.Companies, .. companies];
 
-                            return new RemoteEpisode(episode.Name, episode.Overview)
+                            return new RemoteEpisode(episodeName, episodeOverview)
                             {
                                 Season = episode.SeasonNumber,
                                 Number = episode.Number,
