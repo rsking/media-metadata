@@ -21,8 +21,6 @@ public partial class ListDetailsView
 {
     private AppViewBackButtonVisibility? previousSystemBackButtonVisibility;
     private bool previousNavigationViewBackEnabled;
-
-    // Int used because the underlying type is an enum, but we don't have access to the enum
     private int previousNavigationViewBackVisibilty;
     private Button? inlineBackButton;
     private object? navigationView;

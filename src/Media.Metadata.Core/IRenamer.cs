@@ -17,5 +17,5 @@ public interface IRenamer
     /// <param name="current">The current file name.</param>
     /// <param name="video">The video.</param>
     /// <returns>Gets the file name.</returns>
-    public string? GetFileName(string current, Video video);
+    string? GetFileName(string current, Video video);
 }

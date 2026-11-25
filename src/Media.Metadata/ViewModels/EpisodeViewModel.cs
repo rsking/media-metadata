@@ -61,7 +61,7 @@ internal sealed partial class EpisodeViewModel(Models.LocalEpisodeWithImageSourc
             Number = this.Number,
             Id = this.Id,
             Part = this.Part,
-            Tracks = [.. this.Tracks.Select(track => track.ToMediaTrack())],
+            Tracks = [.. this.Tracks.Select(static track => track.ToMediaTrack())],
             Image = this.Image,
             ImageFormat = this.ImageFormat,
         });

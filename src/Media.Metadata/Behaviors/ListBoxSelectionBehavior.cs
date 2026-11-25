@@ -67,9 +67,9 @@ internal class ListBoxSelectionBehavior<T> : Microsoft.Xaml.Interactivity.Behavi
         }
     }
 
-    // Propagate selected items from model to view
     private void SelectItems()
     {
+        // Propagate selected items from model to view
         this.viewHandled = true;
         this.AssociatedObject.SelectedItems.Clear();
         if (this.SelectedItems is { } selectedItems)
@@ -83,9 +83,9 @@ internal class ListBoxSelectionBehavior<T> : Microsoft.Xaml.Interactivity.Behavi
         this.viewHandled = false;
     }
 
-    // Propagate selected items from view to model
     private void OnListBoxSelectionChanged(object sender, Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs args)
     {
+        // Propagate selected items from view to model
         if (this.viewHandled || this.AssociatedObject.ItemsSource is null)
         {
             return;

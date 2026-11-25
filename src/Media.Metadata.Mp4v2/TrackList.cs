@@ -45,10 +45,11 @@ internal sealed class TrackList : IReadOnlyList<Track>
     /// <returns>A new instance of a <see cref="TrackList"/> object containing the information about the track for the file.</returns>
     internal static TrackList Create(IEnumerable<MediaTrack> tracks)
     {
-        return new TrackList(tracks.Select(t => new Track(t.Id, GetType(t.Type)) { Language = t.Language }));
+        return new TrackList(tracks.Select(static t => new Track(t.Id, GetType(t.Type)) { Language = t.Language }));
 
         static string? GetType(MediaTrackType type)
         {
+#pragma warning disable IDE0072
             return type switch
             {
                 MediaTrackType.Video => NativeMethods.MP4VideoTrackType,
@@ -56,6 +57,7 @@ internal sealed class TrackList : IReadOnlyList<Track>
                 MediaTrackType.Text => NativeMethods.MP4TextTrackType,
                 _ => default,
             };
+#pragma warning restore IDE0072
         }
     }
 

@@ -6,10 +6,12 @@
 
 namespace Media.Metadata.Models;
 
+#pragma warning disable RCS1043
+
 /// <summary>
 /// A episode with an <see cref="ImageSource"/>.
 /// </summary>
-/// <inheritdoc />
+/// <inheritdoc cref="Episode" />
 internal partial record class EpisodeWithImageSource(
     string? Name,
     string? Description,
@@ -30,7 +32,7 @@ internal partial record class EpisodeWithImageSource(
     /// <param name="episode">The episode.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The video with image source.</returns>
-    public static async Task<EpisodeWithImageSource> CreateAsync(Episode episode, CancellationToken cancellationToken = default) => new EpisodeWithImageSource(episode.Name, episode.Description, episode.Producers, episode.Directors, episode.Studios, episode.Genre, episode.ScreenWriters, episode.Cast, episode.Composers)
+    public static async Task<EpisodeWithImageSource> CreateAsync(Episode episode, CancellationToken cancellationToken = default) => new(episode.Name, episode.Description, episode.Producers, episode.Directors, episode.Studios, episode.Genre, episode.ScreenWriters, episode.Cast, episode.Composers)
     {
         Release = episode.Release,
         Rating = episode.Rating,

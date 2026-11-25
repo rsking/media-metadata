@@ -14,15 +14,15 @@ public enum ListDetailsViewState
     /// <summary>
     /// Only the List view is shown.
     /// </summary>
-    List,
+    List = 0,
 
     /// <summary>
     /// Only the Details view is shown.
     /// </summary>
-    Details,
+    Details = 1,
 
     /// <summary>
     /// Both the List and Details views are shown.
     /// </summary>
-    Both,
+    Both = 2,
 }

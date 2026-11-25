@@ -25,7 +25,7 @@ internal sealed partial class MovieViewModel(Models.LocalMovieWithImageSource mo
             Rating = this.Rating.SelectedRating,
             Release = this.Release?.DateTime,
             Work = this.Work,
-            Tracks = [.. this.Tracks.Select(track => track.ToMediaTrack())],
+            Tracks = [.. this.Tracks.Select(static track => track.ToMediaTrack())],
             Edition = this.Edition,
             Image = this.Image,
             ImageFormat = this.ImageFormat,

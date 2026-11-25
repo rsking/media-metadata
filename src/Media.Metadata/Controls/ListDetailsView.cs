@@ -24,7 +24,6 @@ using Windows.UI.Core;
 [TemplateVisualState(Name = HasSelectionNarrowState, GroupName = SelectionStates)]
 public partial class ListDetailsView : ItemsControl
 {
-    // All view states:
     private const string SelectionStates = "SelectionStates";
     private const string NoSelectionWideState = "NoSelectionWide";
     private const string HasSelectionWideState = "HasSelectionWide";
@@ -34,7 +33,6 @@ public partial class ListDetailsView : ItemsControl
     private const string HasItemsState = "HasItemsState";
     private const string HasNoItemsState = "HasNoItemsState";
 
-    // Control names:
     private const string PartRootPanel = "RootPanel";
     private const string PartDetailsPresenter = "DetailsPresenter";
     private const string PartDetailsPanel = "DetailsPanel";
@@ -102,7 +100,7 @@ public partial class ListDetailsView : ItemsControl
 
         // Ensure we still have the correct index and selected item for the new collection.
         // This prevents flickering when the order of the collection changes.
-        int index = -1;
+        var index = -1;
         if (this.Items is not null)
         {
             index = this.Items.IndexOf(this.SelectedItem);
@@ -145,7 +143,7 @@ public partial class ListDetailsView : ItemsControl
 
     private void OnSelectedItemChanged(DependencyPropertyChangedEventArgs e)
     {
-        int index = this.SelectedItem is null ? -1 : this.Items.IndexOf(this.SelectedItem);
+        var index = this.SelectedItem is null ? -1 : this.Items.IndexOf(this.SelectedItem);
 
         // If there is no selection, do not remove the DetailsPresenter content but let it animate out.
         if (index >= 0)
@@ -258,14 +256,12 @@ public partial class ListDetailsView : ItemsControl
 
     private void SetVisualState(bool animate)
     {
-        var (noSelectionState, hasSelectionState) = this.ViewState switch
-        {
-            ListDetailsViewState.Both => (NoSelectionWideState, HasSelectionWideState),
-            _ => (NoSelectionNarrowState, HasSelectionNarrowState),
-        };
+        var (noSelectionState, hasSelectionState) = this.ViewState is ListDetailsViewState.Both
+            ? (NoSelectionWideState, HasSelectionWideState)
+            : (NoSelectionNarrowState, HasSelectionNarrowState);
 
-        VisualStateManager.GoToState(this, this.SelectedItem is null ? noSelectionState : hasSelectionState, animate);
-        VisualStateManager.GoToState(this, this.Items.Count > 0 ? HasItemsState : HasNoItemsState, animate);
+        _ = VisualStateManager.GoToState(this, this.SelectedItem is null ? noSelectionState : hasSelectionState, animate);
+        _ = VisualStateManager.GoToState(this, this.Items.Count > 0 ? HasItemsState : HasNoItemsState, animate);
     }
 
     /// <summary>
@@ -342,7 +338,7 @@ public partial class ListDetailsView : ItemsControl
         if (this.GetTemplateChild(PartDetailsPanel) is { } details
             && FocusManager.FindFirstFocusableElement(details) is Control focusableElement)
         {
-            focusableElement.Focus(FocusState.Programmatic);
+            _ = focusableElement.Focus(FocusState.Programmatic);
         }
     }
 
@@ -350,7 +346,7 @@ public partial class ListDetailsView : ItemsControl
     {
         if (this.GetTemplateChild(PartMainList) is Control list)
         {
-            list.Focus(FocusState.Programmatic);
+            _ = list.Focus(FocusState.Programmatic);
         }
     }
 

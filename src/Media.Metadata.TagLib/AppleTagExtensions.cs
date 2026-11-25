@@ -11,40 +11,33 @@ namespace Media.Metadata;
 /// </summary>
 public static class AppleTagExtensions
 {
-    // general
     private static readonly ReadOnlyByteVector EncodingTool = FixId("too");
     private static readonly ReadOnlyByteVector EncodedBy = FixId("enc");
     private static readonly ReadOnlyByteVector ReleaseDate = FixId("day");
     private static readonly ReadOnlyByteVector LongDescription = "ldes";
 
-    // TV shows
     private static readonly ReadOnlyByteVector TvShow = "tvsh";
     private static readonly ReadOnlyByteVector TvNetwork = "tvnn";
     private static readonly ReadOnlyByteVector TvEpisodeId = "tven";
     private static readonly ReadOnlyByteVector TvSeason = "tvsn";
     private static readonly ReadOnlyByteVector TvEpisode = "tves";
 
-    // sorting
     private static readonly ReadOnlyByteVector SortTvShow = "sosn";
 
-    // misc
     private static readonly ReadOnlyByteVector Podcast = "pcst";
     private static readonly ReadOnlyByteVector Keywords = "keyw";
     private static readonly ReadOnlyByteVector Category = "catg";
     private static readonly ReadOnlyByteVector Work = new([169, 119, 114, 107], 4);
 
-    // video
     private static readonly ReadOnlyByteVector HdVideo = "hdvd";
     private static readonly ReadOnlyByteVector MediaType = "stik";
     private static readonly ReadOnlyByteVector ContentRating = "rtng";
     private static readonly ReadOnlyByteVector Gapless = "pgap";
 
-    // iTunes account
     private static readonly ReadOnlyByteVector ITunesAccount = "apID";
     private static readonly ReadOnlyByteVector ITunesAccountType = "akID";
     private static readonly ReadOnlyByteVector ITunesCountry = "sfID";
 
-    // IDs
     private static readonly ReadOnlyByteVector ContentId = "cnID";
     private static readonly ReadOnlyByteVector ArtistId = "atID";
     private static readonly ReadOnlyByteVector PlaylistId = "plID";
@@ -241,11 +234,11 @@ public static class AppleTagExtensions
     /// <returns>The long description.</returns>
     public static string? GetLongDescription(this AppleTag appleTag) => appleTag.GetJoinedText(LongDescription);
 
-    private static byte? GetByteOrDefault(this AppleTag appleTag, ReadOnlyByteVector type) => appleTag.DataBoxes(type).FirstOrDefault(item => item.Data.Count is 1) is AppleDataBox item
+    private static byte? GetByteOrDefault(this AppleTag appleTag, ReadOnlyByteVector type) => appleTag.DataBoxes(type).FirstOrDefault(static item => item.Data.Count is 1) is AppleDataBox item
         ? item.Data.Data[0]
         : default(byte?);
 
-    private static int? GetInt32OrDefault(this AppleTag appleTag, ReadOnlyByteVector type) => appleTag.DataBoxes(type).FirstOrDefault(item => item.Data.Count is 4) is AppleDataBox item
+    private static int? GetInt32OrDefault(this AppleTag appleTag, ReadOnlyByteVector type) => appleTag.DataBoxes(type).FirstOrDefault(static item => item.Data.Count is 4) is AppleDataBox item
         ? (int)System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(item.Data.Data)
         : default(int?);
 

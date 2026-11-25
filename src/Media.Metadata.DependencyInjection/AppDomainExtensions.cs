@@ -52,6 +52,7 @@ public static class AppDomainExtensions
             const string X64 = "x64";
             const string X86 = "x86";
 
+#pragma warning disable IDE0072
             var architecture = RuntimeInformation.OSArchitecture switch
             {
                 Architecture.Arm => Arm,
@@ -62,6 +63,7 @@ public static class AppDomainExtensions
                 Architecture.X64 => X64,
                 _ => throw new InvalidOperationException(),
             };
+#pragma warning restore IDE0072
 
             yield return $"runtimes/{GetRidFront()}-{architecture}/native";
             yield return architecture;

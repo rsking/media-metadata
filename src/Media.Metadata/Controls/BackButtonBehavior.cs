@@ -19,20 +19,20 @@ public enum BackButtonBehavior
     /// <para>If the new NavigationView provided by the Windows UI NuGet package is used, the <see cref="ListDetailsView"/> will enable and show that button.</para>
     /// <para>Otherwise the inline button is used.</para>
     /// </remarks>
-    Automatic,
+    Automatic = 0,
 
     /// <summary>
     /// Use a back button built into the <see cref="ListDetailsView"/>.
     /// </summary>
-    Inline,
+    Inline = 1,
 
     /// <summary>
     /// Use the system back button controlled by the <see cref="Windows.UI.Core.SystemNavigationManager"/>.
     /// </summary>
-    System,
+    System = 2,
 
     /// <summary>
     /// Do not enable any back buttons. Use this if you plan to handle all navigation or have your own back button in the application.
     /// </summary>
-    Manual,
+    Manual = 3,
 }

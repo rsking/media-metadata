@@ -60,12 +60,12 @@ public class TMDbMovieSearch : IMovieSearch
                     invariantRating = Rating.FindBest(certification, iso);
                 }
 
-                if (country is { } c && string.Equals(iso, c, StringComparison.InvariantCultureIgnoreCase))
+                if (country is { } c && string.Equals(iso, c, StringComparison.OrdinalIgnoreCase))
                 {
                     countryRating = Rating.FindBest(certification, iso);
                 }
 
-                if (string.Equals(iso, "us", StringComparison.InvariantCultureIgnoreCase))
+                if (string.Equals(iso, "us", StringComparison.OrdinalIgnoreCase))
                 {
                     usRating = Rating.FindBest(certification, iso);
                 }

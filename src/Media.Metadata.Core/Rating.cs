@@ -83,7 +83,7 @@ public readonly record struct Rating(string Standard, string ContentRating, int 
     /// <returns>The ratings.</returns>
     public static IEnumerable<Rating> GetRatings(Country country, RatingType type = default) => (Ratings.TryGetValue(country, out var value), type) switch
     {
-        (true, RatingType.None) => value.SelectMany(group => group),
+        (true, RatingType.None) => value.SelectMany(static group => group),
         (true, var t) => value[t],
         _ => [],
     };
@@ -94,12 +94,12 @@ public readonly record struct Rating(string Standard, string ContentRating, int 
     private static Dictionary<Country, ILookup<RatingType, Rating>> LoadRatings()
     {
         return GetRatings()
-            .ToLookup(tuple => tuple.Country)
+            .ToLookup(static tuple => tuple.Country)
             .ToDictionary(
-                group => group.Key,
-                group => group.ToLookup(
-                    tuple => tuple.Type,
-                    tuple => new Rating(tuple.Key, tuple.Rating, tuple.Score)));
+                static group => group.Key,
+                static group => group.ToLookup(
+                    static tuple => tuple.Type,
+                    static tuple => new Rating(tuple.Key, tuple.Rating, tuple.Score)));
 
         static IEnumerable<(Country Country, RatingType Type, string Key, int Score, string Rating)> GetRatings()
         {

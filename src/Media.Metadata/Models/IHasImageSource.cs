@@ -14,5 +14,5 @@ internal interface IHasImageSource
     /// <summary>
     /// Gets the image source.
     /// </summary>
-    public ImageSource? ImageSource { get; }
+    ImageSource? ImageSource { get; }
 }

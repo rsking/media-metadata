@@ -29,7 +29,7 @@ public partial class App : Microsoft.UI.Xaml.Application
         this.InitializeComponent();
 
         this.host = Host.CreateDefaultBuilder()
-            .ConfigureServices(services =>
+            .ConfigureServices(static services =>
             {
                 _ = services.AddTransient<ViewModels.MainViewModel>();
                 _ = services.AddTransient<MainWindow>();
@@ -41,7 +41,7 @@ public partial class App : Microsoft.UI.Xaml.Application
                     .AddMp4v2()
                     .AddTagLib();
 
-                _ = services.Configure<ConsoleLifetimeOptions>(options => options.SuppressStatusMessages = true);
+                _ = services.Configure<ConsoleLifetimeOptions>(static options => options.SuppressStatusMessages = true);
             })
             .Build();
 

@@ -16,12 +16,15 @@ public class Mp4Reader : IReader
     {
         var file = Mp4File.Open(path);
         var tags = file.Tags ?? throw new ArgumentException(default, nameof(path));
+
+#pragma warning disable IDE0072
         Video video = tags.MediaType switch
         {
             MediaKind.Movie => ReadMovie(path, tags),
             MediaKind.TVShow => ReadEpisode(path, tags),
             _ => ReadVideo(path, tags),
         };
+#pragma warning restore IDE0072
 
         return Update(video, tags, file.Tracks);
     }
@@ -116,7 +119,7 @@ public class Mp4Reader : IReader
 
         if (trackList is { Count: > 0 } tl)
         {
-            video = video with { Tracks = [.. tl.Select(track => new MediaTrack(track.Id, GetMediaTrackType(track.Type), track.Language))] };
+            video = video with { Tracks = [.. tl.Select(static track => new MediaTrack(track.Id, GetMediaTrackType(track.Type), track.Language))] };
         }
 
         return video;
@@ -139,5 +142,5 @@ public class Mp4Reader : IReader
         }
     }
 
-    private static IEnumerable<string>? Split(string? value) => value?.Split(',').Select(v => v.Trim());
+    private static IEnumerable<string>? Split(string? value) => value?.Split(',').Select(static v => v.Trim());
 }

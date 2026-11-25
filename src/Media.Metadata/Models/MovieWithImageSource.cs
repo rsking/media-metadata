@@ -6,10 +6,12 @@
 
 namespace Media.Metadata.Models;
 
+#pragma warning disable RCS1043
+
 /// <summary>
 /// A movie with an <see cref="ImageSource"/>.
 /// </summary>
-/// <inheritdoc />
+/// <inheritdoc cref="Movie" />
 internal partial record class MovieWithImageSource(
     string? Name,
     string? Description,
@@ -30,7 +32,7 @@ internal partial record class MovieWithImageSource(
     /// <param name="movie">The movie.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The video with image source.</returns>
-    public static async Task<MovieWithImageSource> CreateAsync(Movie movie, CancellationToken cancellationToken = default) => new MovieWithImageSource(movie.Name, movie.Description, movie.Producers, movie.Directors, movie.Studios, movie.Genre, movie.ScreenWriters, movie.Cast, movie.Composers)
+    public static async Task<MovieWithImageSource> CreateAsync(Movie movie, CancellationToken cancellationToken = default) => new(movie.Name, movie.Description, movie.Producers, movie.Directors, movie.Studios, movie.Genre, movie.ScreenWriters, movie.Cast, movie.Composers)
     {
         Release = movie.Release,
         Rating = movie.Rating,

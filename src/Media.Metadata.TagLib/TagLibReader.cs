@@ -14,10 +14,10 @@ public class TagLibReader : IReader
     private static readonly byte[] Nam = [0xa9, 0x6e, 0x61, 0x6d];
 
     /// <inheritdoc/>
-    public Episode ReadEpisode(string path) => ReadVideo(path, (fileInfo, appleTag) => ReadEpisode(fileInfo, appleTag, CreatePList(appleTag)));
+    public Episode ReadEpisode(string path) => ReadVideo(path, static (fileInfo, appleTag) => ReadEpisode(fileInfo, appleTag, CreatePList(appleTag)));
 
     /// <inheritdoc/>
-    public Movie ReadMovie(string path) => ReadVideo(path, (fileInfo, appleTag) => ReadMovie(fileInfo, appleTag, CreatePList(appleTag)));
+    public Movie ReadMovie(string path) => ReadVideo(path, static (fileInfo, appleTag) => ReadMovie(fileInfo, appleTag, CreatePList(appleTag)));
 
     /// <inheritdoc/>
     public Video ReadVideo(string path) => ReadVideo(path, ReadVideo);
@@ -35,12 +35,14 @@ public class TagLibReader : IReader
             : throw new ArgumentException(default, nameof(path));
     }
 
+#pragma warning disable IDE0072
     private static Video ReadVideo(FileInfo fileInfo, AppleTag appleTag) => appleTag.GetMediaType() switch
     {
         MediaType.Movie => ReadMovie(fileInfo, appleTag, CreatePList(appleTag)),
         MediaType.TVShow => ReadEpisode(fileInfo, appleTag, CreatePList(appleTag)),
         _ => new LocalVideo(fileInfo, Path.GetFileNameWithoutExtension(fileInfo.Name)) { Work = appleTag.GetWork() },
     };
+#pragma warning restore IDE0072
 
     private static LocalMovie ReadMovie(FileInfo fileInfo, AppleTag appleTag, Formatters.PList.PList list) => new(
         fileInfo,
@@ -48,7 +50,7 @@ public class TagLibReader : IReader
         appleTag.Description,
         [.. GetPersonnel(list, "producers")],
         [.. GetPersonnel(list, "directors")],
-        list.ContainsKey("studio") ? [.. list["studio"].ToString().Split(',').Select(studio => studio.Trim())] : [],
+        list.ContainsKey("studio") ? [.. list["studio"].ToString().Split(',').Select(static studio => studio.Trim())] : [],
         appleTag.Genres,
         [.. GetPersonnel(list, "screenwriters")],
         [.. GetPersonnel(list, "cast")],
@@ -64,7 +66,7 @@ public class TagLibReader : IReader
         appleTag.Description,
         [.. GetPersonnel(list, "producers")],
         [.. GetPersonnel(list, "directors")],
-        list.ContainsKey("studio") ? [.. list["studio"].ToString().Split(',').Select(studio => studio.Trim())] : [],
+        list.ContainsKey("studio") ? [.. list["studio"].ToString().Split(',').Select(static studio => studio.Trim())] : [],
         appleTag.Genres,
         [.. GetPersonnel(list, "screenwriters")],
         [.. GetPersonnel(list, "cast")],
@@ -145,6 +147,6 @@ public class TagLibReader : IReader
     }
 
     private static IEnumerable<string> SplitArray(IEnumerable<string> values) => values
-        .SelectMany(value => value.Split(','))
-        .Select(value => value.Trim());
+        .SelectMany(static value => value.Split(','))
+        .Select(static value => value.Trim());
 }

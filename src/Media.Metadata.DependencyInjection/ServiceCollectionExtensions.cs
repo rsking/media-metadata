@@ -103,8 +103,8 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddRestSharp(this IServiceCollection services)
     {
         services
-            .TryAddTransient(_ =>
-                new RestSharp.RestClient(configureSerialization: s => s.UseSystemTextJson(new System.Text.Json.JsonSerializerOptions
+            .TryAddTransient(static _ =>
+                new RestSharp.RestClient(configureSerialization: static s => s.UseSystemTextJson(new System.Text.Json.JsonSerializerOptions
                 {
                     Converters = { new Media.Metadata.JsonDateConverter() },
                     PropertyNameCaseInsensitive = true,

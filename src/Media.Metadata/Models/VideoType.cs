@@ -16,19 +16,19 @@ public enum VideoType
     /// </summary>
     [System.ComponentModel.DataAnnotations.Display(ResourceType = typeof(UI.Properties.Resources), Name = nameof(UI.Properties.Resources.NotSet))]
     [Display(ResourceType = typeof(UI.Properties.Resources), Name = nameof(UI.Properties.Resources.NotSet))]
-    NotSet,
+    NotSet = 0,
 
     /// <summary>
     /// A Movie.
     /// </summary>
     [System.ComponentModel.DataAnnotations.Display(ResourceType = typeof(UI.Properties.Resources), Name = nameof(UI.Properties.Resources.Movie))]
     [Display(ResourceType = typeof(UI.Properties.Resources), Name = nameof(UI.Properties.Resources.Movie))]
-    Movie,
+    Movie = 1,
 
     /// <summary>
     /// A TV Show.
     /// </summary>
     [System.ComponentModel.DataAnnotations.Display(ResourceType = typeof(UI.Properties.Resources), Name = nameof(UI.Properties.Resources.TVShow))]
     [Display(ResourceType = typeof(UI.Properties.Resources), Name = nameof(UI.Properties.Resources.TVShow))]
-    TVShow,
+    TVShow = 2,
 }

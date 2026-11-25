@@ -213,7 +213,7 @@ internal sealed class ChapterList : IList<Chapter>
     /// </summary>
     /// <param name="chapters">The chapters.</param>
     /// <returns>A new instance of a <see cref="ChapterList"/> object containing the information about the chapters for the file.</returns>
-    internal static ChapterList Create(IEnumerable<MediaChapter> chapters) => new(chapters.Select(c => new Chapter
+    internal static ChapterList Create(IEnumerable<MediaChapter> chapters) => new(chapters.Select(static c => new Chapter
     {
         Title = c.Title,
         Duration = c.Duration,

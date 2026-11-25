@@ -25,12 +25,12 @@ public static class ExtensionMethods
 
         if (extractor.Chapters is { } chapters)
         {
-            return chapters.Select(chap => new MediaChapter(chap.Name, chap.Time));
+            return chapters.Select(static chap => new MediaChapter(chap.Name, chap.Time));
         }
 
         // create a single chapter for the full length from the video track
         if (extractor.Tracks is { } tracks
-            && Array.Find(tracks, t => string.Equals(t.Type, "vide", StringComparison.Ordinal)) is { Type: "vide" } videoTrack)
+            && Array.Find(tracks, static t => string.Equals(t.Type, "vide", StringComparison.Ordinal)) is { Type: "vide" } videoTrack)
         {
             var duration = (videoTrack.Duration ?? 0D) / (videoTrack.TimeUnitPerSecond ?? 1D);
             return Create(new MediaChapter("Chapter 1", TimeSpan.FromSeconds(duration)));

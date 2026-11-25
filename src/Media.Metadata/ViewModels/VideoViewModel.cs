@@ -12,7 +12,6 @@ namespace Media.Metadata.ViewModels;
 [System.Diagnostics.CodeAnalysis.SuppressMessage("Critical Bug", "S4275:Getters and setters should access the expected fields", Justification = "These are referenced.")]
 internal partial class VideoViewModel : CommunityToolkit.Mvvm.ComponentModel.ObservableObject, ILocalVideo, IHasImage, Models.IHasImageSource, IAsyncDisposable, IDisposable
 {
-    // list backing fields
     private readonly System.Collections.ObjectModel.ObservableCollection<string> producers = [];
     private readonly System.Collections.ObjectModel.ObservableCollection<string> directors = [];
     private readonly System.Collections.ObjectModel.ObservableCollection<string> studios = [];
@@ -55,7 +54,7 @@ internal partial class VideoViewModel : CommunityToolkit.Mvvm.ComponentModel.Obs
         this.Release = video is { Release: { Ticks: not 0 } videoRelease } ? new DateTimeOffset(videoRelease) : default(DateTimeOffset?);
         this.Rating = new RatingViewModel(video.Rating);
         this.Work = video.Work;
-        this.Tracks = [.. video.Tracks.Select(track => new MediaTrackViewModel(track))];
+        this.Tracks = [.. video.Tracks.Select(static track => new MediaTrackViewModel(track))];
         this.Image = image;
         this.ImageFormat = imageFormat;
         this.ImageSource = imageSource;
@@ -182,17 +181,19 @@ internal partial class VideoViewModel : CommunityToolkit.Mvvm.ComponentModel.Obs
             Rating = this.Rating.SelectedRating,
             Release = this.Release?.DateTime,
             Work = this.Work,
-            Tracks = [.. this.Tracks.Select(track => track.ToMediaTrack())],
+            Tracks = [.. this.Tracks.Select(static track => track.ToMediaTrack())],
             Image = this.Image,
             ImageFormat = this.ImageFormat,
         };
 
+#pragma warning disable IDE0072
         Video returnValue = this.VideoType switch
         {
             Models.VideoType.Movie => new LocalMovie(localVideo),
             Models.VideoType.TVShow => new LocalEpisode(localVideo),
             _ => localVideo,
         };
+#pragma warning restore IDE0072
 
         return Task.FromResult(returnValue);
     }

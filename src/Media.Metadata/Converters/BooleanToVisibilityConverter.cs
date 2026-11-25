@@ -12,40 +12,8 @@ namespace Media.Metadata.Converters;
 internal sealed partial class BooleanToVisibilityConverter : Microsoft.UI.Xaml.Data.IValueConverter
 {
     /// <inheritdoc/>
-    public object Convert(object value, Type targetType, object parameter, string language)
-    {
-        return value switch
-        {
-            bool boolValue => BoolToVisibility(boolValue),
-            _ => Microsoft.UI.Xaml.Visibility.Visible,
-        };
-
-        static Microsoft.UI.Xaml.Visibility BoolToVisibility(bool value)
-        {
-            return value switch
-            {
-                true => Microsoft.UI.Xaml.Visibility.Visible,
-                false => Microsoft.UI.Xaml.Visibility.Collapsed,
-            };
-        }
-    }
+    public object Convert(object value, Type targetType, object parameter, string language) => value is false ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
 
     /// <inheritdoc/>
-    public object ConvertBack(object value, Type targetType, object parameter, string language)
-    {
-        return value switch
-        {
-            Microsoft.UI.Xaml.Visibility visibility => VisibilityToBool(visibility),
-            _ => false,
-        };
-
-        static bool VisibilityToBool(Microsoft.UI.Xaml.Visibility value)
-        {
-            return value switch
-            {
-                Microsoft.UI.Xaml.Visibility.Visible => true,
-                _ => false,
-            };
-        }
-    }
+    public object ConvertBack(object value, Type targetType, object parameter, string language) => value is Microsoft.UI.Xaml.Visibility.Visible;
 }

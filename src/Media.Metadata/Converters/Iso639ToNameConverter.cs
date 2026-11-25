@@ -49,8 +49,8 @@ internal sealed partial class Iso639ToNameConverter : Microsoft.UI.Xaml.Data.IVa
             }
 
             var values = GetValues().ToList();
-            bibliographicToName = values.ToDictionary(value => value.Bibliographic, value => value.Name, StringComparer.Ordinal);
-            terminologicToName = values.Where(value => value.Terminologic is not null).ToDictionary(value => value.Terminologic!, value => value.Name, StringComparer.Ordinal);
+            bibliographicToName = values.ToDictionary(static value => value.Bibliographic, static value => value.Name, StringComparer.Ordinal);
+            terminologicToName = values.Where(static value => value.Terminologic is not null).ToDictionary(static value => value.Terminologic!, static value => value.Name, StringComparer.Ordinal);
         }
 
         [System.Diagnostics.CodeAnalysis.MemberNotNullWhen(false, nameof(bibliographicToName), nameof(terminologicToName))]

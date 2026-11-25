@@ -6,11 +6,13 @@
 
 namespace Media.Metadata.Models;
 
+#pragma warning disable RCS1043
+
 /// <summary>
 /// A movie with an <see cref="ImageSource"/>.
 /// </summary>
-/// <inheritdoc />
-internal partial record class LocalMovieWithImageSource(
+/// <inheritdoc cref="MovieWithImageSource" />
+internal sealed partial record class LocalMovieWithImageSource(
     FileInfo FileInfo,
     string? Name,
     string? Description,
@@ -45,5 +47,5 @@ internal partial record class LocalMovieWithImageSource(
     /// </summary>
     /// <param name="movie">The movie.</param>
     /// <returns>The video with image source.</returns>
-    public static async Task<LocalMovieWithImageSource> CreateAsync(LocalMovie movie) => new LocalMovieWithImageSource(movie.FileInfo, await MovieWithImageSource.CreateAsync(movie).ConfigureAwait(false));
+    public static async Task<LocalMovieWithImageSource> CreateAsync(LocalMovie movie) => new(movie.FileInfo, await MovieWithImageSource.CreateAsync(movie).ConfigureAwait(false));
 }

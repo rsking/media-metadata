@@ -154,6 +154,7 @@ public class Mp4Writer : IUpdater
 
                 static IEnumerable<Track> GetTracks(IEnumerable<Track> tracks, MediaTrackType key)
                 {
+#pragma warning disable IDE0072
                     return key switch
                     {
                         MediaTrackType.All => tracks,
@@ -161,6 +162,7 @@ public class Mp4Writer : IUpdater
                         MediaTrackType.Video => tracks.Where(track => string.Equals(track.Type, NativeMethods.MP4VideoTrackType, StringComparison.Ordinal)),
                         _ => GetTrackById((int)key),
                     };
+#pragma warning restore IDE0072
 
                     IEnumerable<Track> GetTrackById(int id)
                     {

@@ -14,15 +14,15 @@ public enum RatingType
     /// <summary>
     /// None.
     /// </summary>
-    None,
+    None = 0,
 
     /// <summary>
     /// TV.
     /// </summary>
-    TV,
+    TV = 1,
 
     /// <summary>
     /// Movie.
     /// </summary>
-    Movie,
+    Movie = 2,
 }

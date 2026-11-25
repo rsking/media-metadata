@@ -13,7 +13,7 @@ using SixLabors.ImageSharp.Formats;
 /// <summary>
 /// Represents the metadata tags of an MP4 file.
 /// </summary>
-internal class MetadataTags : IDisposable
+internal sealed class MetadataTags : IDisposable
 {
     private const string WorkCode = "©wrk";
     private bool isArtworkEdited;
@@ -354,7 +354,7 @@ internal class MetadataTags : IDisposable
     /// <returns>A new instance of a <see cref="MetadataTags"/> object containing the values in the metadata tags.</returns>
     internal static MetadataTags Create(TagLib.Mpeg4.AppleTag appleTag)
     {
-        var tags = new MetadataTags
+        return new MetadataTags
         {
             Title = appleTag.Title,
             Artist = appleTag.JoinedPerformers,
@@ -408,8 +408,6 @@ internal class MetadataTags : IDisposable
             ComposerId = appleTag.GetComposerId(),
             Xid = appleTag.GetXId(),
         };
-
-        return tags;
 
         static T GetEnumValue<T>(int? value, T defaultValue)
             where T : Enum

@@ -24,9 +24,9 @@ internal sealed class MovieInfo : Atom, IEquatable<MovieInfo>
     /// <summary>
     /// Gets or sets the studio responsible for releasing this movie.
     /// </summary>
-#pragma warning disable IDE0032, RCS1085, S2292
+#pragma warning disable IDE0032, RCS1085, RCS1085FadeOut, S2292
     public string? Studio { get => this.studio; set => this.studio = value; }
-#pragma warning restore IDE0032, RCS1085, S2292
+#pragma warning restore IDE0032, RCS1085, RCS1085FadeOut, S2292
 
     /// <summary>
     /// Gets a list of cast members for this movie.
@@ -155,7 +155,7 @@ internal sealed class MovieInfo : Atom, IEquatable<MovieInfo>
             {
                 return values
                     .OfType<IDictionary<string, object>>()
-                    .SelectMany(dictionary => dictionary.Values.OfType<T>());
+                    .SelectMany(static dictionary => dictionary.Values.OfType<T>());
             }
         }
     }
