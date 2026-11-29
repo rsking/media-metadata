@@ -48,7 +48,7 @@ public record class Country : IEquatable<Country>
 
     private Country(string abbreviation)
     {
-        this.Name = Properties.Resources.ResourceManager.GetString(abbreviation, Properties.Resources.Culture);
+        this.Name = Properties.Resources.ResourceManager.GetString(abbreviation, Properties.Resources.Culture)!;
         this.Abbreviation = abbreviation;
     }
 
@@ -83,7 +83,7 @@ public record class Country : IEquatable<Country>
     /// Converts a string value into an abbrevation.
     /// </summary>
     /// <param name="abbreviation">The abbreviation.</param>
-    public static implicit operator Country(string abbreviation) => All.FirstOrDefault(country => string.Equals(country.Abbreviation, abbreviation, StringComparison.Ordinal));
+    public static implicit operator Country(string abbreviation) => All.First(country => string.Equals(country.Abbreviation, abbreviation, StringComparison.Ordinal));
 
     /// <inheritdoc/>
     public override string ToString() => this.Name;

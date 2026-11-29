@@ -339,5 +339,5 @@ internal sealed class ChapterList : IList<Chapter>
         this.hashedIndex.Add(toAdd.Id);
     }
 
-    private void OnChapterChanged(object sender, EventArgs e) => this.IsDirty = true;
+    private void OnChapterChanged(object? sender, EventArgs e) => this.IsDirty = true;
 }

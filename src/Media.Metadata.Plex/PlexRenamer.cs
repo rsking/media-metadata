@@ -94,7 +94,7 @@ public class PlexRenamer : IRenamer
                         .Append(work);
                 }
 
-                return Path.Combine(Path.Combine("TV Shows", showName, FormattableString.Invariant($"Season {seasonNumber:00}")).ReplaceAll(GetInvalidPathChars()), (stringBuilder + Path.GetExtension(current)).ReplaceAll(GetInvalidFileNameChars()));
+                return Path.Combine(Path.Combine("TV Shows", showName, string.Create(System.Globalization.CultureInfo.InvariantCulture, $"Season {seasonNumber:00}")).ReplaceAll(GetInvalidPathChars()), (stringBuilder + Path.GetExtension(current)).ReplaceAll(GetInvalidFileNameChars()));
             }
         }
     }

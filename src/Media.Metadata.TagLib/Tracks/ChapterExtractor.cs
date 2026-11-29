@@ -314,7 +314,7 @@ internal sealed class ChapterExtractor(Stream stream)
 
         void ReadChapters(MoovInfo moovBox)
         {
-            var soundBox = moovBox.Tracks.Where(b => string.Equals(b.Type, "soun", StringComparison.Ordinal)).ToArray();
+            var soundBox = moovBox.Tracks?.Where(b => string.Equals(b.Type, "soun", StringComparison.Ordinal)).ToArray() ?? [];
             if (soundBox.Length is 0)
             {
                 return;
@@ -322,8 +322,8 @@ internal sealed class ChapterExtractor(Stream stream)
 
             if (soundBox[0].Chaps?.Count > 0)
             {
-                var chapterIds = new HashSet<uint>(soundBox[0].Chaps);
-                var textBox = moovBox.Tracks.Where(b => b.Id.HasValue && string.Equals(b.Type, "text", StringComparison.Ordinal) && chapterIds.Contains(b.Id.Value)).ToArray();
+                var chapterIds = new HashSet<uint>(soundBox[0].Chaps ?? []);
+                var textBox = moovBox.Tracks?.Where(b => b.Id.HasValue && string.Equals(b.Type, "text", StringComparison.Ordinal) && chapterIds.Contains(b.Id.Value)).ToArray() ?? [];
                 if (textBox.Length is 0)
                 {
                     return;

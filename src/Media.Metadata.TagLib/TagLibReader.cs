@@ -50,7 +50,7 @@ public class TagLibReader : IReader
         appleTag.Description,
         [.. GetPersonnel(list, "producers")],
         [.. GetPersonnel(list, "directors")],
-        list.ContainsKey("studio") ? [.. list["studio"].ToString().Split(',').Select(static studio => studio.Trim())] : [],
+        list.ContainsKey("studio") ? [.. list["studio"].ToString()!.Split(',').Select(static studio => studio.Trim())] : [],
         appleTag.Genres,
         [.. GetPersonnel(list, "screenwriters")],
         [.. GetPersonnel(list, "cast")],
@@ -66,7 +66,7 @@ public class TagLibReader : IReader
         appleTag.Description,
         [.. GetPersonnel(list, "producers")],
         [.. GetPersonnel(list, "directors")],
-        list.ContainsKey("studio") ? [.. list["studio"].ToString().Split(',').Select(static studio => studio.Trim())] : [],
+        list.ContainsKey("studio") ? [.. list["studio"].ToString()!.Split(',').Select(static studio => studio.Trim())] : [],
         appleTag.Genres,
         [.. GetPersonnel(list, "screenwriters")],
         [.. GetPersonnel(list, "cast")],
@@ -99,9 +99,12 @@ public class TagLibReader : IReader
 
         if (appleTag.Pictures is { Length: > 0 } pictures)
         {
+            var span = pictures[0].Data.Data.AsSpan();
+            var imageFormat = SixLabors.ImageSharp.Image.DetectFormat(span);
+            var image = SixLabors.ImageSharp.Image.Load(span);
             video = video with
             {
-                Image = SixLabors.ImageSharp.Image.Load(pictures[0].Data.Data, out var imageFormat),
+                Image = image,
                 ImageFormat = imageFormat,
             };
         }

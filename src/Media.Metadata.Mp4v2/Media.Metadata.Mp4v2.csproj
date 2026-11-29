@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFramework>net6.0</TargetFramework>
     <RootNamespace>$(RootNamespace.Replace(".Mp4v2", ""))</RootNamespace>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Description>Uses libmp4v2 from https://github.com/enzo1982/mp4v2/tree/v2.1.3</Description>

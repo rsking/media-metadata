@@ -19,7 +19,7 @@ internal static class IntPtrExtensions
     /// in memory at which to begin reading data.</param>
     /// <returns>An instance of the specified structure type.</returns>
     /// <exception cref="ArgumentNullException">Thrown when this <see cref="IntPtr"/> is a null pointer (<see cref="IntPtr.Zero"/>).</exception>
-    public static T ToStructure<T>(this IntPtr value) => value == IntPtr.Zero
+    public static T? ToStructure<T>(this IntPtr value) => value == IntPtr.Zero
         ? throw new ArgumentNullException(nameof(value), $"Structures cannot be read from a null pointer ({nameof(IntPtr)}.{nameof(IntPtr.Zero)})")
         : Marshal.PtrToStructure<T>(value);
 

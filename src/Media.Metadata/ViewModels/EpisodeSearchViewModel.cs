@@ -53,7 +53,7 @@ internal sealed partial class EpisodeSearchViewModel(IShowSearch showSearch) : V
     public async Task SearchSeries()
     {
         this.series.Clear();
-        await foreach (var s in this.showSearch.SearchAsync(this.Name, this.Year ?? 0, this.SelectedCountry?.Abbreviation ?? Country.Australia.Abbreviation).ConfigureAwait(true))
+        await foreach (var s in this.showSearch.SearchAsync(this.Name!, this.Year ?? 0, this.SelectedCountry?.Abbreviation ?? Country.Australia.Abbreviation).ConfigureAwait(true))
         {
             this.series.Add(s);
         }

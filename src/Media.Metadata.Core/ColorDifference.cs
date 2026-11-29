@@ -110,14 +110,21 @@ public sealed class ColorDifference : IEquatable<ColorDifference>
     /// <param name="left">The lhs.</param>
     /// <param name="right">The rhs.</param>
     /// <returns>The result.</returns>
-    public static bool operator ==(ColorDifference left, ColorDifference right) => ReferenceEquals(left, right)
-        || (left is not null && right is not null && left.Alpha == right.Alpha && left.Red == right.Red && left.Green == right.Green && left.Blue == right.Blue);
+    public static bool operator ==(ColorDifference left, ColorDifference right) => left is { } l && l.Equals(right);
 
     /// <inheritdoc/>
-    public override bool Equals(object obj) => obj is ColorDifference colorDifference && this.Equals(colorDifference);
+    public override bool Equals(object? obj) => obj is ColorDifference colorDifference && this.Equals(colorDifference);
 
     /// <inheritdoc/>
-    public bool Equals(ColorDifference other) => this == other;
+    public bool Equals(ColorDifference? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        return ReferenceEquals(this, other) || (this.Alpha == other.Alpha && this.Red == other.Red && this.Green == other.Green && this.Blue == other.Blue);
+    }
 
     /// <inheritdoc/>
     public override string ToString() => string.Format(System.Globalization.CultureInfo.CurrentCulture, Properties.Resources.ColorDifferenceToString, this.Alpha, this.Red, this.Green, this.Blue);

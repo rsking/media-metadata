@@ -819,13 +819,13 @@ internal sealed class MetadataTags : IDisposable
 
         var artworkBuffer = new byte[artworkStructure.size];
         Marshal.Copy(artworkStructure.data, artworkBuffer, 0, artworkStructure.size);
-        this.Artwork = Image.Load(artworkBuffer, out var format);
-        this.ArtworkFormat = format;
+        this.Artwork = Image.Load(artworkBuffer);
+        this.ArtworkFormat = Image.DetectFormat(artworkBuffer);
     }
 
     private void WriteArtwork(IntPtr tagsPtr)
     {
-        if (this.Artwork is null)
+        if (this.Artwork is null || this.ArtworkFormat is null)
         {
             return;
         }

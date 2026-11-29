@@ -25,5 +25,5 @@ internal sealed partial class MovieSearchViewModel(IMovieSearch movieSearch) : V
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The task.</returns>
     [CommunityToolkit.Mvvm.Input.RelayCommand(AllowConcurrentExecutions = false)]
-    public Task Search(CancellationToken cancellationToken) => this.SetVideos(this.movieSearch.SearchAsync(this.Name, this.Year ?? 0, this.SelectedCountry?.Abbreviation ?? Country.Australia.Abbreviation, cancellationToken));
+    public Task Search(CancellationToken cancellationToken) => this.SetVideos(this.movieSearch.SearchAsync(this.Name!, this.Year ?? 0, this.SelectedCountry?.Abbreviation ?? Country.Australia.Abbreviation, cancellationToken));
 }

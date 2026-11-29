@@ -57,7 +57,7 @@ internal sealed class Chapter : System.ComponentModel.INotifyPropertyChanged
     /// Returns the string representation of this chapter.
     /// </summary>
     /// <returns>The string representation of the chapter.</returns>
-    public override string ToString() => FormattableString.Invariant($"{this.Title} ({this.Duration.TotalMilliseconds} milliseconds)");
+    public override string ToString() => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{this.Title} ({this.Duration.TotalMilliseconds} milliseconds)");
 
     /// <summary>
     /// Returns the hash code for this <see cref="Chapter"/>.
@@ -72,7 +72,7 @@ internal sealed class Chapter : System.ComponentModel.INotifyPropertyChanged
     /// must also be a <see cref="Chapter"/> object, have the same value.</param>
     /// <returns><see langword="true"/> if the object is a <see cref="Chapter"/> and its value
     /// is the same as this instance; otherwise, <see langword="false"/>.</returns>
-    public override bool Equals(object obj) => obj is Chapter other && string.Equals(this.Title, other.Title, StringComparison.Ordinal) && this.Duration == other.Duration;
+    public override bool Equals(object? obj) => obj is Chapter other && string.Equals(this.Title, other.Title, StringComparison.Ordinal) && this.Duration == other.Duration;
 
     private void OnPropertyChanged(string propertyName) => this.PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
 }

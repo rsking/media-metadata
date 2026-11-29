@@ -76,24 +76,28 @@ internal sealed class MovieInfo : Atom, IEquatable<MovieInfo>
     /// Gets a value indicating whether the <see cref="Cast"/> property has data, potentially including an empty list.
     /// Returns <see langword="false"/> if the <see cref="Cast"/> property is <see langword="null"/>.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(cast))]
     public bool HasCast => this.cast is not null;
 
     /// <summary>
     /// Gets a value indicating whether the <see cref="Directors"/> property has data, potentially including an empty list.
     /// Returns <see langword="false"/> if the <see cref="Directors"/> property is <see langword="null"/>.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(directors))]
     public bool HasDirectors => this.directors is not null;
 
     /// <summary>
     /// Gets a value indicating whether the <see cref="Producers"/> property has data, potentially including an empty list.
     /// Returns <see langword="false"/> if the <see cref="Producers"/> property is <see langword="null"/>.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(producers))]
     public bool HasProducers => this.producers is not null;
 
     /// <summary>
     /// Gets a value indicating whether the <see cref="Screenwriters"/> property has data, potentially including an empty list.
     /// Returns <see langword="false"/> if the <see cref="Screenwriters"/> property is <see langword="null"/>.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(screenwriters))]
     public bool HasScreenwriters => this.screenwriters is not null;
 
     /// <inheritdoc/>
@@ -177,17 +181,18 @@ internal sealed class MovieInfo : Atom, IEquatable<MovieInfo>
     public override byte[] ToByteArray() => System.Text.Encoding.UTF8.GetBytes(this.ToString());
 
     /// <inheritdoc/>
-    public override bool Equals(object obj) => obj is MovieInfo movieInfo && this.Equals(movieInfo);
+    public override bool Equals(object? obj) => obj is MovieInfo movieInfo && this.Equals(movieInfo);
 
     /// <inheritdoc/>
-    public bool Equals(MovieInfo other) => this.HasCast == other.HasCast
-        && (!this.HasCast || this.cast.SequenceEqual(other.cast, StringComparer.Ordinal))
+    public bool Equals(MovieInfo? other) => other is not null
+        && this.HasCast == other.HasCast
+        && (!this.HasCast || this.cast.SequenceEqual(other.cast!, StringComparer.Ordinal))
         && this.HasDirectors == other.HasDirectors
-        && (!this.HasDirectors || this.directors.SequenceEqual(other.directors, StringComparer.Ordinal))
+        && (!this.HasDirectors || this.directors.SequenceEqual(other.directors!, StringComparer.Ordinal))
         && this.HasProducers == other.HasProducers
-        && (!this.HasProducers || this.producers.SequenceEqual(other.producers, StringComparer.Ordinal))
+        && (!this.HasProducers || this.producers.SequenceEqual(other.producers!, StringComparer.Ordinal))
         && this.HasScreenwriters == other.HasScreenwriters
-        && (!this.HasScreenwriters || this.screenwriters.SequenceEqual(other.screenwriters, StringComparer.Ordinal))
+        && (!this.HasScreenwriters || this.screenwriters.SequenceEqual(other.screenwriters!, StringComparer.Ordinal))
         && StringComparer.Ordinal.Equals(this.studio, other.studio);
 
     /// <inheritdoc/>

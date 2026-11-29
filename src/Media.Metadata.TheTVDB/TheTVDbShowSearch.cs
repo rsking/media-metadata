@@ -354,11 +354,7 @@ public sealed class TheTVDbShowSearch(Microsoft.Extensions.Options.IOptions<TheT
                 if (File.Exists(fileName))
                 {
                     var stream = File.OpenRead(fileName);
-#if NETSTANDARD2_1_OR_GREATER
                     await using (stream.ConfigureAwait(false))
-#else
-                    using (stream)
-#endif
                     {
                         return await System.Text.Json.JsonSerializer.DeserializeAsync<ApiSdk.Login.LoginPostResponse_data>(stream, Options, cancellationToken).ConfigureAwait(false);
                     }
@@ -370,13 +366,13 @@ public sealed class TheTVDbShowSearch(Microsoft.Extensions.Options.IOptions<TheT
             static async Task WriteTokenToFile(ApiSdk.Login.LoginPostResponse_data tokenResponse, string? fileName = null, CancellationToken cancellationToken = default)
             {
                 fileName ??= GenerateFileName();
-                _ = Directory.CreateDirectory(Path.GetDirectoryName(fileName));
+                if (Path.GetDirectoryName(fileName) is { } directory)
+                {
+                    _ = Directory.CreateDirectory(directory);
+                }
+
                 var stream = File.OpenWrite(fileName);
-#if NETSTANDARD2_1_OR_GREATER
                 await using (stream.ConfigureAwait(false))
-#else
-                using (stream)
-#endif
                 {
                     await System.Text.Json.JsonSerializer.SerializeAsync(stream, tokenResponse, Options, cancellationToken: cancellationToken).ConfigureAwait(false);
                 }

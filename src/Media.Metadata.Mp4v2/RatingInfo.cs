@@ -40,16 +40,16 @@ internal sealed class RatingInfo : Atom, IEquatable<RatingInfo>
     public override string Name => "iTunEXTC";
 
     /// <inheritdoc/>
-    public override string ToString() => FormattableString.Invariant($"{this.RatingSource}|{this.Rating}|{this.SortValue}|{this.RatingAnnotation ?? string.Empty}");
+    public override string ToString() => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{this.RatingSource}|{this.Rating}|{this.SortValue}|{this.RatingAnnotation ?? string.Empty}");
 
     /// <inheritdoc/>
     public override int GetHashCode() => StringComparer.Ordinal.GetHashCode(this.ToString());
 
     /// <inheritdoc/>
-    public override bool Equals(object obj) => obj is RatingInfo other && this.Equals(other);
+    public override bool Equals(object? obj) => obj is RatingInfo other && this.Equals(other);
 
     /// <inheritdoc/>
-    public bool Equals(RatingInfo other) => string.Equals(this.ToString(), other.ToString(), StringComparison.Ordinal);
+    public bool Equals(RatingInfo? other) => string.Equals(this.ToString(), other?.ToString(), StringComparison.Ordinal);
 
     /// <inheritdoc/>
     public override void Populate(byte[] dataBuffer)

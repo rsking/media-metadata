@@ -21,7 +21,7 @@ public static class UriExtensions
     public static Uri MergeBaseUrlAndResource(this Uri? baseUrl, string? resource)
     {
         var assembled = resource;
-        if (IsNotEmpty(assembled) && assembled!.StartsWith("/", StringComparison.Ordinal))
+        if (IsNotEmpty(assembled) && assembled.StartsWith("/", StringComparison.Ordinal))
         {
             assembled = assembled[1..];
         }
@@ -46,7 +46,7 @@ public static class UriExtensions
             return string.IsNullOrWhiteSpace(value);
         }
 
-        static bool IsNotEmpty(string? value)
+        static bool IsNotEmpty([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] string? value)
         {
             return !IsEmpty(value);
         }

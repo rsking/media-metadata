@@ -38,7 +38,7 @@ public struct ToleranceRectangle
     public static bool operator ==(ToleranceRectangle left, ToleranceRectangle right) => left.Rectangle == right.Rectangle && left.Difference == right.Difference;
 
     /// <inheritdoc/>
-    public override readonly bool Equals(object obj) => obj is ToleranceRectangle toleranceRectangle && this == toleranceRectangle;
+    public override readonly bool Equals(object? obj) => obj is ToleranceRectangle toleranceRectangle && this == toleranceRectangle;
 
     /// <inheritdoc/>
     public override readonly string ToString() => string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", this.Rectangle, this.Difference);

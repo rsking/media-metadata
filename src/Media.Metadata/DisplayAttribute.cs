@@ -380,7 +380,7 @@ public sealed class DisplayAttribute : Attribute
                     else
                     {
                         // We have a valid property, so cache the resource
-                        this.cachedResult = () => (string?)property.GetValue(null, index: null);
+                        this.cachedResult = () => property?.GetValue(null, index: null) as string;
                     }
                 }
             }

@@ -19,9 +19,9 @@ internal static class ImageExtensions
     /// <param name="video">The video.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The image source.</returns>
-    public static async Task<Windows.Graphics.Imaging.SoftwareBitmap?> CreateSoftwareBitmapAsync(this IHasImage video, CancellationToken cancellationToken = default) => video.Image switch
+    public static async Task<Windows.Graphics.Imaging.SoftwareBitmap?> CreateSoftwareBitmapAsync(this IHasImage video, CancellationToken cancellationToken = default) => video switch
     {
-        Image image => await image.CreateSoftwareBitmapAsync(video.ImageFormat, cancellationToken).ConfigureAwait(false),
+        { Image: { } image, ImageFormat: { } imageFormat } => await image.CreateSoftwareBitmapAsync(imageFormat, cancellationToken).ConfigureAwait(false),
         _ => default,
     };
 
@@ -32,7 +32,7 @@ internal static class ImageExtensions
     /// <param name="imageFormat">The image format.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The image source.</returns>
-    public static async Task<Windows.Graphics.Imaging.SoftwareBitmap?> CreateSoftwareBitmapAsync(this Image image, SixLabors.ImageSharp.Formats.IImageFormat? imageFormat, CancellationToken cancellationToken = default)
+    public static async Task<Windows.Graphics.Imaging.SoftwareBitmap?> CreateSoftwareBitmapAsync(this Image image, SixLabors.ImageSharp.Formats.IImageFormat imageFormat, CancellationToken cancellationToken = default)
     {
         if (image is not null)
         {
@@ -54,9 +54,9 @@ internal static class ImageExtensions
     /// <param name="video">The image.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The image source.</returns>
-    public static async Task<ImageSource?> CreateImageSource(this IHasImage video, CancellationToken cancellationToken = default) => video.Image switch
+    public static async Task<ImageSource?> CreateImageSource(this IHasImage video, CancellationToken cancellationToken = default) => video switch
     {
-        Image image => await image.CreateImageSource(video.ImageFormat, cancellationToken).ConfigureAwait(true),
+        { Image: { } image, ImageFormat: { } imageFormat } => await image.CreateImageSource(imageFormat, cancellationToken).ConfigureAwait(true),
         _ => default,
     };
 
@@ -67,7 +67,7 @@ internal static class ImageExtensions
     /// <param name="imageFormat">The image format.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The image source.</returns>
-    public static async Task<ImageSource?> CreateImageSource(this Image image, SixLabors.ImageSharp.Formats.IImageFormat? imageFormat, CancellationToken cancellationToken = default)
+    public static async Task<ImageSource?> CreateImageSource(this Image image, SixLabors.ImageSharp.Formats.IImageFormat imageFormat, CancellationToken cancellationToken = default)
     {
         if (await image.CreateSoftwareBitmapAsync(imageFormat, cancellationToken).ConfigureAwait(true) is { } softwareBitmap)
         {

@@ -6,6 +6,8 @@
 
 namespace Media.Metadata;
 
+using System.Reflection;
+
 /// <summary>
 /// The extension methods.
 /// </summary>
@@ -21,9 +23,23 @@ internal static class ExtensionMethods
     {
         if (remoteVideo.ImageUri is { } imageUri)
         {
-            using var client = new HttpClient();
-            using var stream = await client.GetStreamAsync(imageUri).ConfigureAwait(false);
-            return await Image.LoadWithFormatAsync(stream, cancellationToken).ConfigureAwait(false);
+            using var stream = new MemoryStream();
+            using (var client = new HttpClient())
+            {
+                var networkStream = await client.GetStreamAsync(imageUri, cancellationToken).ConfigureAwait(false);
+                await using (networkStream.ConfigureAwait(false))
+                {
+                    await networkStream.CopyToAsync(stream, cancellationToken).ConfigureAwait(false);
+                }
+            }
+
+            stream.Position = 0;
+            var format = await Image.DetectFormatAsync(stream, cancellationToken).ConfigureAwait(false);
+
+            stream.Position = 0;
+            var image = await Image.LoadAsync(stream, cancellationToken).ConfigureAwait(false);
+
+            return (image, format);
         }
 
         return default;

@@ -81,15 +81,22 @@ public readonly record struct Rating(string Standard, string ContentRating, int 
     /// <param name="country">The country.</param>
     /// <param name="type">The type.</param>
     /// <returns>The ratings.</returns>
-    public static IEnumerable<Rating> GetRatings(Country country, RatingType type = default) => (Ratings.TryGetValue(country, out var value), type) switch
+    public static IEnumerable<Rating> GetRatings(Country country, RatingType type = default)
     {
-        (true, RatingType.None) => value.SelectMany(static group => group),
-        (true, var t) => value[t],
-        _ => [],
-    };
+        if (Ratings.TryGetValue(country, out var value))
+        {
+            return type switch
+            {
+                RatingType.None => value.SelectMany(static group => group),
+                var t => value[t],
+            };
+        }
+
+        return [];
+    }
 
     /// <inheritdoc/>
-    public override string ToString() => FormattableString.Invariant($"{this.Standard}|{this.ContentRating}|{this.Score}|{this.Annotation ?? string.Empty}");
+    public override string ToString() => string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{this.Standard}|{this.ContentRating}|{this.Score}|{this.Annotation ?? string.Empty}");
 
     private static Dictionary<Country, ILookup<RatingType, Rating>> LoadRatings()
     {
