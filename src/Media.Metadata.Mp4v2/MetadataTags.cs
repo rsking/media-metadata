@@ -343,7 +343,7 @@ internal sealed class MetadataTags : IDisposable
     /// </summary>
     public void Dispose()
     {
-        this.Dispose(disposing: true);
+        this.Artwork?.Dispose();
         GC.SuppressFinalize(this);
     }
 
@@ -663,19 +663,6 @@ internal sealed class MetadataTags : IDisposable
             {
                 tagsPtr.WriteInt64(newValue, setFunc);
             }
-        }
-    }
-
-    /// <summary>
-    /// Releases all managed and unmanaged resources referenced by this instance.
-    /// </summary>
-    /// <param name="disposing"><see langword="true"/> to dispose of managed and unmanaged resources;
-    /// <see langword="false"/> to dispose of only unmanaged resources.</param>
-    protected virtual void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            this.Artwork?.Dispose();
         }
     }
 
