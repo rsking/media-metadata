@@ -12,7 +12,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Options" VersionOverride="2.1.0" />
     <PackageReference Include="NeoSmart.AsyncLock" />
-    <PackageReference Include="RestSharp" VersionOverride="112.0.0" />
+    <PackageReference Include="RestSharp" VersionOverride="113.0.0" />
     <PackageReference Include="System.Linq.Async" VersionOverride="5.0.0" />
   </ItemGroup>
 
